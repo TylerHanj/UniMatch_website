@@ -19,7 +19,7 @@ function ProtectedLayout() {
                 justifyContent: 'center',
                 alignItems: 'center',
                 height: '100vh',
-                background: '#121215',
+                background: '#f3f5fa',
                 color: '#c5a880',
                 fontFamily: 'serif',
                 fontSize: '1.2rem'
