@@ -72,7 +72,7 @@ export default function Catalog() {
                     {paginatedUnis.map((uni, idx) => (
                         <div key={idx} className="uni-card">
                             <h3>{uni.name}</h3>
-                            <p className="country-tag">🏛️ {uni.country}</p>
+                            <p className="country-tag">📍 {uni.country}</p>
                             {uni.web_pages?.[0] && (
                                 <a href={uni.web_pages[0]} target="_blank" rel="noreferrer">
                                     Official Source

@@ -28,9 +28,9 @@ export default function Auth() {
                 if (error) throw error;
 
                 if (data?.user && !data.session) {
-                    setSuccessMsg('Письмо для подтверждения отправлено на почту! Проверьте инбокс.');
+                    setSuccessMsg('✨ Письмо для подтверждения отправлено на почту! Проверьте инбокс.');
                 } else {
-                    setSuccessMsg('Аккаунт успешно создан!');
+                    setSuccessMsg('🎉 Аккаунт успешно создан!');
                     setTimeout(() => navigate('/'), 1500);
                 }
             } else {

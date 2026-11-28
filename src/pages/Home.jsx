@@ -12,11 +12,7 @@ const MAX_UNIS = 15;
 export default function Home() {
     const [search, setSearch] = useState("");
     const [country, setCountry] = useState("");
-
-    // Храним всю базу университетов по выбранной стране и текущий отфильтрованный/топовый список
-    const [allUnis, setAllUnis] = useState([]);
     const [unis, setUnis] = useState([]);
-
     const [loading, setLoading] = useState(false);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [error, setError] = useState("");
@@ -27,7 +23,6 @@ export default function Home() {
     const profileCountry = userProfile?.countries?.split(",")[0]?.trim();
     const targetCountry = country || profileCountry || "United States";
 
-    // Загрузка всех университетов из API Hipolabs при изменении страны или поискового запроса
     useEffect(() => {
         const controller = new AbortController();
         setLoading(true);
@@ -38,17 +33,11 @@ export default function Home() {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();
             })
-            .then((data) => {
-                const fullList = Array.isArray(data) ? data : [];
-                setAllUnis(fullList);
-                // По умолчанию до оценки показываем первые MAX_UNIS вузов
-                setUnis(fullList.slice(0, MAX_UNIS));
-            })
+            .then((data) => setUnis(Array.isArray(data) ? data.slice(0, MAX_UNIS) : []))
             .catch((err) => {
                 if (err.name === "AbortError") return;
                 console.error(err);
                 setError("Не удалось загрузить список университетов.");
-                setAllUnis([]);
                 setUnis([]);
             })
             .finally(() => {
@@ -59,29 +48,23 @@ export default function Home() {
     }, [debouncedSearch, targetCountry]);
 
     const handleAnalyze = async () => {
-        if (!allUnis.length || isAnalyzing) return;
+        if (!unis.length || isAnalyzing) return;
+        const snapshot = unis;
         setIsAnalyzing(true);
         setError("");
 
         try {
-            const candidates = allUnis.length > 200
-                ? allUnis.filter(u => !/theological|bible|cosmetology|seminary|nursing/i.test(u.name)).slice(0, 200)
-                : allUnis;
-
-            const results = await calculateMatch(userProfile, candidates);
-
-            const top15 = candidates
+            const results = await calculateMatch(userProfile, snapshot);
+            const scored = snapshot
                 .map((uni, index) => {
                     const r = results.find((item) => item.id === index);
                     return r
                         ? { ...uni, matchPercentage: r.matchPercentage, matchReason: r.reason }
-                        : null;
+                        : uni;
                 })
-                .filter(Boolean)
-                .sort((a, b) => (b.matchPercentage ?? -1) - (a.matchPercentage ?? -1))
-                .slice(0, MAX_UNIS); // Срезаем топ-15 ПОСЛЕ оценки всей базы!
+                .sort((a, b) => (b.matchPercentage ?? -1) - (a.matchPercentage ?? -1));
 
-            setUnis(top15);
+            setUnis((current) => (current === snapshot ? scored : current));
         } catch (err) {
             setError(err.message || "Не удалось получить оценку от ИИ.");
         } finally {
@@ -137,7 +120,7 @@ export default function Home() {
                     </div>
 
                     {loading && <div className="status-text">Loading universities...</div>}
-                    {isAnalyzing && <div className="status-text ai-status">AI is analyzing universities for your portfolio...</div>}
+                    {isAnalyzing && <div className="status-text ai-status">✨ AI is analyzing universities for your portfolio...</div>}
                     {error && <div className="status-text" style={{ color: "#ff4d4d" }}>{error}</div>}
                     {!loading && !error && unis.length === 0 && (
                         <div className="status-text">No universities found.</div>
@@ -150,7 +133,7 @@ export default function Home() {
                                     <h3>{uni.name}</h3>
                                     {uni.matchPercentage != null && (
                                         <span className="match-badge">
-                                            🎯 {uni.matchPercentage}% Match
+                                            {uni.matchPercentage}% Match
                                         </span>
                                     )}
                                 </div>

@@ -36,13 +36,13 @@ export default function Profile() {
 
             {savedNotice && (
                 <div className="saved-banner">
-                    ✨ Portfolio updated! AI match calculations on Home page will now reflect your new credentials.
+                    Portfolio updated! AI match calculations on Home page will now reflect your new credentials.
                 </div>
             )}
 
             <form onSubmit={handleSubmit} className="profile-form">
                 <section className="form-section">
-                    <h2>📜 General Information</h2>
+                    <h2>General Information</h2>
                     <div className="form-grid">
                         <div className="input-group">
                             <label>Full Name</label>
@@ -70,7 +70,7 @@ export default function Profile() {
                 </section>
 
                 <section className="form-section">
-                    <h2>🏆 Academic Credentials</h2>
+                    <h2>Academic Credentials</h2>
                     <div className="form-grid">
                         <div className="input-group">
                             <label>GPA / Academic Standing</label>
@@ -97,7 +97,7 @@ export default function Profile() {
                 </section>
 
                 <section className="form-section">
-                    <h2>🌍 Preferences & Budget</h2>
+                    <h2>Preferences & Budget</h2>
                     <div className="form-grid">
                         <div className="input-group">
                             <label>Target Countries (Comma separated)</label>
@@ -126,7 +126,7 @@ export default function Profile() {
                 </section>
 
                 <section className="form-section">
-                    <h2>📝 Personal Statement & AI Notes</h2>
+                    <h2>Personal Statement & AI Notes</h2>
                     <div className="input-group full-width">
                         <label>Extracurriculars, Projects & Specific Preferences</label>
                         <textarea

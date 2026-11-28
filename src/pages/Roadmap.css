@@ -1,178 +1,187 @@
 .roadmap-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 24px;
-    color: #dcd4c7; /* Тёплый светлый пергамент */
-    font-family: 'Georgia', 'Garamond', serif;
-}
-
-.roadmap-header {
-    margin-bottom: 36px;
-    border-bottom: 1px solid rgba(197, 168, 128, 0.2);
-    padding-bottom: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .roadmap-header h1 {
-    font-family: 'Georgia', 'Garamond', serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: #f5f0eb;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
 }
 
 .roadmap-header p {
-    color: #a89f91;
-    font-size: 0.95rem;
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.02rem;
 }
 
 .roadmap-header strong {
-    color: #c5a880; /* Состаренное золото */
+  color: var(--ink);
+  font-weight: 700;
 }
 
+/* ---------- Таймлайн: фазы идут одна за другой ---------- */
+
 .timeline-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 32px;
+}
+
+.timeline-grid::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
 }
 
 .timeline-phase {
-    background: #141318; /* Глубокий академический дуб */
-    border: 1px solid rgba(197, 168, 128, 0.25);
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
-    position: relative;
+  position: relative;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
+}
+
+.timeline-phase::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--brand);
+  box-shadow: 0 0 0 4px var(--bg);
 }
 
 .phase-badge {
-    display: inline-block;
-    background: rgba(197, 168, 128, 0.12);
-    color: #c5a880;
-    border: 1px solid rgba(197, 168, 128, 0.35);
-    font-family: 'Georgia', serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 4px 12px;
-    border-radius: 4px;
-    margin-bottom: 12px;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .phase-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(197, 168, 128, 0.15);
-    padding-bottom: 12px;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
 
 .phase-header h2 {
-    font-family: 'Georgia', serif;
-    font-size: 1.3rem;
-    color: #f8fafc;
-    margin: 0;
+  font-size: 1.3rem;
 }
 
 .timeframe {
-    font-size: 0.85rem;
-    color: #a89f91;
-    font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
+/* ---------- Задачи ---------- */
+
 .task-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
 }
 
 .task-card {
-    background: #0d0c0f; /* Тёмный фон под свитками */
-    border: 1px solid rgba(197, 168, 128, 0.18);
-    border-left: 3px solid #787065;
-    border-radius: 6px;
-    padding: 16px;
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.task-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(197, 168, 128, 0.4);
-}
-
-.task-card.priority-high {
-    border-left-color: #8b2626; /* Глубокий винный бордо */
-}
-
-.task-card.priority-medium {
-    border-left-color: #c5a880; /* Состаренное золото */
+  padding: 16px 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
 }
 
 .task-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 .task-top h4 {
-    font-family: 'Georgia', serif;
-    margin: 0;
-    font-size: 1rem;
-    color: #f5f0eb;
-}
-
-.priority-tag {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #a89f91;
+  font-size: 1rem;
 }
 
 .task-card p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: #d1c7bc;
-    line-height: 1.4;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
-.status-text {
-    color: #c5a880;
-    font-family: 'Georgia', serif;
-    font-style: italic;
-    padding: 20px 0;
+/* Приоритет — цвет точки и подписи */
+.priority-tag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4d6089;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-/* ------------------------------------------
-   MOBILE ADAPTATION (Roadmap Page)
-   ------------------------------------------ */
+.priority-tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.task-card.priority-high .priority-tag {
+  color: var(--danger);
+}
+
+.task-card.priority-medium .priority-tag {
+  color: var(--gold-ink);
+}
+
+.task-card.priority-medium .priority-tag::before {
+  background: var(--gold);
+}
+
 @media (max-width: 768px) {
-    .roadmap-container {
-        padding: 24px 16px;
-    }
+  .timeline-grid {
+    padding-left: 26px;
+    gap: 16px;
+  }
 
-    .roadmap-header h1 {
-        font-size: 1.75rem;
-    }
+  .timeline-grid::before {
+    left: 6px;
+  }
 
-    .timeline-phase {
-        padding: 16px;
-    }
+  .timeline-phase {
+    padding: 18px;
+  }
 
-    .phase-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-    }
+  .timeline-phase::before {
+    left: -26px;
+    top: 24px;
+  }
 
-    .task-list {
-        grid-template-columns: 1fr; /* Одна колонка для карточек на телефоне */
-    }
-
-    .task-card {
-        padding: 14px;
-    }
+  .task-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,336 +1,188 @@
-/* ==========================================
-   DARK ACADEMIA THEME — COMPARISON ENGINE
-   ========================================== */
-
 .comparison-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2.5rem 2rem;
-    color: #e3dad0;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    box-sizing: border-box;
-}
-
-/* ------------------------------------------
-   1. HEADER SECTION
-   ------------------------------------------ */
-.comparison-header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(197, 168, 128, 0.2);
-    padding-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .comparison-header h1 {
-    font-size: 2.2rem;
-    color: #f5f0eb;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    margin: 0 0 0.5rem 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
 }
 
 .comparison-header p {
-    color: #a89f91;
-    font-style: italic;
-    font-size: 1.05rem;
-    margin: 0;
+  margin-top: 8px;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.02rem;
 }
 
-/* ------------------------------------------
-   2. FORM & INPUTS (Форма сравнения)
-   ------------------------------------------ */
+/* ---------- Форма ---------- */
+
 .compare-form {
-    background: linear-gradient(145deg, #18171c, #111014);
-    border: 1px solid rgba(197, 168, 128, 0.25);
-    border-radius: 8px;
-    padding: 2rem;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
 }
 
 .select-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
-.select-group label {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #c5a880; /* Соломенно-золотой */
-    font-weight: 600;
-}
-
-.select-group input {
-    background-color: #0d0c0f;
-    border: 1px solid rgba(197, 168, 128, 0.3);
-    color: #e3dad0;
-    padding: 0.8rem 1rem;
-    font-family: inherit;
-    font-size: 1rem;
-    border-radius: 4px;
-    outline: none;
-    transition: all 0.25s ease;
-}
-
-.select-group input:focus {
-    border-color: #c5a880;
-    box-shadow: 0 0 10px rgba(197, 168, 128, 0.25);
-    background-color: #121116;
-}
-
-/* Значок VS в стиле винтажной печати */
 .vs-badge {
-    background: #2a2219;
-    border: 1px solid #c5a880;
-    color: #c5a880;
-    font-weight: bold;
-    font-size: 0.9rem;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.2rem;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
-/* Кнопка запуска сравнения */
-.compare-btn {
-    background: linear-gradient(135deg, #2a2219, #1c1610);
-    border: 1px solid #c5a880;
-    color: #c5a880;
-    padding: 0.8rem 1.8rem;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
+/* ---------- Таблица сравнения ---------- */
 
-.compare-btn:hover:not(:disabled) {
-    background: #c5a880;
-    color: #111014;
-    box-shadow: 0 0 18px rgba(197, 168, 128, 0.35);
-    transform: translateY(-1px);
-}
-
-.compare-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    border-color: rgba(197, 168, 128, 0.2);
-}
-
-/* ------------------------------------------
-   3. STATUS & ERRORS
-   ------------------------------------------ */
-.status-text {
-    padding: 1.5rem;
-    background: #141317;
-    border: 1px dashed #c5a880;
-    border-radius: 6px;
-    text-align: center;
-    color: #c5a880;
-    font-style: italic;
-    animation: pulseGlow 2s infinite ease-in-out;
-}
-
-.error-text {
-    padding: 1rem;
-    background: rgba(255, 77, 77, 0.1);
-    border: 1px solid rgba(255, 77, 77, 0.3);
-    border-radius: 4px;
-    text-align: center;
-    font-style: italic;
-}
-
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 5px rgba(197, 168, 128, 0.1); }
-    50% { box-shadow: 0 0 18px rgba(197, 168, 128, 0.3); }
-}
-
-/* ------------------------------------------
-   4. COMPARISON TABLE (Сравнительная таблица)
-   ------------------------------------------ */
 .comparison-result {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .compare-table {
-    background: #151419;
-    border: 1px solid rgba(197, 168, 128, 0.25);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 24px;
 }
 
 .table-header {
-    display: grid;
-    grid-template-columns: 220px 1fr 1fr;
-    background: #1e1c24;
-    border-bottom: 2px solid rgba(197, 168, 128, 0.3);
-    padding: 1.25rem 1.5rem;
-    font-weight: 600;
+  align-items: end;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .table-header .col-criterion {
-    color: #a89f91;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .table-header .col-uni {
-    color: #c5a880;
-    font-size: 1.15rem;
-    text-align: left;
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .table-row {
-    display: grid;
-    grid-template-columns: 220px 1fr 1fr;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(197, 168, 128, 0.12);
-    align-items: start;
-    transition: background 0.2s ease;
+  align-items: start;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
 }
 
 .table-row:last-child {
-    border-bottom: none;
-}
-
-.table-row:hover {
-    background: #18171e;
+  border-bottom: 0;
 }
 
 .col-criterion {
-    color: #f5f0eb;
-    font-size: 1rem;
-    padding-right: 1rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.col-criterion strong {
+  font-weight: 600;
 }
 
 .col-uni {
-    color: #d1c7bc;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    padding-right: 1rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-/* ------------------------------------------
-   5. VERDICT BOX (Вердикт ИИ)
-   ------------------------------------------ */
+/* ---------- Вердикт ИИ ---------- */
+
 .verdict-box {
-    background: linear-gradient(145deg, #1a1712, #12100d);
-    border: 1px solid #c5a880;
-    border-left: 4px solid #c5a880;
-    border-radius: 6px;
-    padding: 1.75rem 2rem;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #fff8e4 0%, #ffffff 70%);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
 }
 
 .verdict-box h3 {
-    margin: 0 0 0.8rem 0;
-    color: #c5a880;
-    font-size: 1.3rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  color: var(--gold-ink);
+  font-size: 1.2rem;
 }
 
 .verdict-box p {
-    margin: 0;
-    color: #e3dad0;
-    font-size: 1.05rem;
-    line-height: 1.7;
+  max-width: 75ch;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.7;
 }
 
-/* ------------------------------------------
-   RESPONSIVE DESIGN
-   ------------------------------------------ */
+/* ---------- Адаптив ---------- */
+
 @media (max-width: 868px) {
-    .compare-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
+  .compare-form {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px;
+  }
 
-    .vs-badge {
-        align-self: center;
-    }
+  .vs-badge {
+    justify-self: center;
+    margin: 0;
+  }
 
-    .table-header, .table-row {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-    }
+  .compare-btn {
+    width: 100%;
+  }
 
-    .table-header .col-criterion {
-        display: none;
-    }
+  /* Таблица превращается в вертикальные карточки */
+  .table-header {
+    display: none;
+  }
 
-    .table-row {
-        border-bottom: 1px solid rgba(197, 168, 128, 0.25);
-    }
-}
+  .table-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px 20px;
+  }
 
-/* Добавь в конец Comparison.css */
-@media (max-width: 768px) {
-    .comparison-container {
-        padding: 1.5rem 1rem;
-    }
+  .col-criterion {
+    margin-bottom: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--brand);
+    font-size: 1rem;
+  }
 
-    .comparison-header h1 {
-        font-size: 1.6rem;
-    }
-
-    .compare-form {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 1.25rem;
-        gap: 1rem;
-    }
-
-    .vs-badge {
-        align-self: center;
-        margin: 0.2rem 0;
-    }
-
-    .compare-btn {
-        width: 100%;
-    }
-
-    /* Превращаем сетку таблицы в вертикальные карточки */
-    .table-header {
-        display: none; /* Скрываем общий заголовок таблицы */
-    }
-
-    .table-row {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-        padding: 1rem;
-        border-bottom: 1px solid rgba(197, 168, 128, 0.25);
-    }
-
-    .col-criterion {
-        color: #c5a880;
-        font-size: 1.05rem;
-        border-bottom: 1px dashed rgba(197, 168, 128, 0.15);
-        padding-bottom: 0.4rem;
-        margin-bottom: 0.4rem;
-    }
-
-    .col-uni {
-        padding-left: 0.5rem;
-    }
+  .verdict-box {
+    padding: 20px;
+  }
 }

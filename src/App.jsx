@@ -24,7 +24,7 @@ function ProtectedLayout() {
                 fontFamily: 'serif',
                 fontSize: '1.2rem'
             }}>
-                ✨ Загрузка академической сессии...
+                Загрузка академической сессии...
             </div>
         );
     }

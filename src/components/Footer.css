@@ -1,63 +1,81 @@
-/* Footer.css */
+/* Плавающая навигация-«таблетка» внизу экрана */
 
-/* Фиксированная нижняя панель навигации */
 .footer-container {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 64px;
-    background-color: rgba(18, 14, 12, 0.92); /* Тёмно-ореховый фон с легкой прозрачностью */
-    backdrop-filter: blur(8px);
-    border-top: 1px solid #2a2018;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(92vw, 440px);
+  height: var(--footer-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 14px 34px -12px rgba(23, 32, 51, 0.3), 0 2px 6px rgba(23, 32, 51, 0.06);
 }
 
-/* Контейнер для ссылок */
 .footer-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    width: 100%;
-    max-width: 500px;
-    padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  padding: 0 10px;
 }
 
-/* Иконки / Ссылки */
 .footer-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background-color: #181310;
-    border: 1px solid #2a2018;
-    transition: all 0.25s ease;
-    text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
-/* Эффекты при наведении и фокусе */
 .footer-nav a:hover {
-    background-color: #241c17;
-    border-color: #c9a86b; /* Золотисто-латунный акцент */
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(201, 168, 107, 0.15);
+  background: var(--brand-tint);
 }
 
-/* Иконки внутри кнопок */
+/* В PNG профиля и каталога «зашита» серая шашечка вместо прозрачности:
+   contrast+brightness выбеливают её, а multiply растворяет белый в фоне.
+   Чёрные линии остаются чёрными. */
 .footer-nav img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    filter: invert(0.75) sepia(0.2) hue-rotate(5deg); /* Тёплый оттенок */
-    transition: filter 0.25s ease;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.4) brightness(1.1);
+  opacity: 0.78;
+  transition: opacity 0.15s ease;
+}
+
+/* Размеры выровнены по «весу» каждой иконки (порядок: дом, профиль, план, сравнение, каталог) */
+.footer-nav a:nth-child(2) img {
+  width: 26px;
+  height: 26px;
+}
+
+.footer-nav a:nth-child(3) img {
+  width: 36px;
+  height: 26px;
+}
+
+.footer-nav a:nth-child(4) img {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-nav a:nth-child(5) img {
+  width: 30px;
+  height: 30px;
 }
 
 .footer-nav a:hover img {
-    filter: invert(0.95) sepia(0.4) saturate(2) hue-rotate(5deg); /* Подсветка золотом */
+  opacity: 1;
 }

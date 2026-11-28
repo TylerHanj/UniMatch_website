@@ -1,221 +1,128 @@
-/* Catalog.css */
-
-/* Основной контейнер каталога */
 .catalog-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10px 0 20px;
-    color: #e0d8c3;
-    font-family: 'Georgia', serif; /* Готический/академический дух */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-/* Блок фильтров и поиска */
-.controls {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    background-color: #181310;
-    border: 1px solid #2a2018;
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 28px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+/* ---------- Поиск и фильтр ---------- */
+
+.catalog-container .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
 }
 
-.controls input[type="text"] {
-    flex: 1;
-    min-width: 220px;
-    background-color: #120e0c;
-    border: 1px solid #36291e;
-    border-radius: 6px;
-    padding: 10px 14px;
-    color: #f0e6d2;
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color 0.2s ease;
+.catalog-container .controls input[type='text'] {
+  flex: 1 1 240px;
+  min-width: 0;
 }
 
-.controls input[type="text"]:focus {
-    border-color: #c9a86b; /* Золотистый акцент */
+.catalog-container .controls label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.controls label {
-    color: #a89f91;
-    font-size: 0.9rem;
-    font-weight: 500;
+.catalog-container .controls select {
+  flex: 0 1 240px;
+  min-width: 180px;
 }
 
-.controls select {
-    background-color: #120e0c;
-    border: 1px solid #36291e;
-    border-radius: 6px;
-    padding: 10px 14px;
-    color: #f0e6d2;
-    font-size: 0.95rem;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.2s ease;
-}
-
-.controls select:focus {
-    border-color: #c9a86b;
-}
-
-/* Статус загрузки */
 .catalog-container > span {
-    display: block;
-    text-align: center;
-    margin: 20px 0;
-    font-style: italic;
-    color: #c9a86b;
-    font-size: 1.1rem;
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 500;
 }
 
-/* Сетка карточек университетов */
+/* ---------- Сетка университетов ---------- */
+
 .universities-container ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
 }
 
-/* Карточка университета */
-.uni-card {
-    background-color: #181310;
-    border: 1px solid #2a2018;
-    border-radius: 8px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+.universities-container .uni-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 150px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.uni-card:hover {
-    transform: translateY(-4px);
-    border-color: #c9a86b;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+.universities-container .uni-card:hover {
+  border-color: #b9c3ee;
+  box-shadow: var(--shadow-m);
 }
 
-.uni-card h3 {
-    margin: 0 0 12px 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #f0e6d2;
-    line-height: 1.4;
+.universities-container .uni-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
 }
 
-.uni-card .country-tag {
-    margin: 0 0 16px 0;
-    font-size: 0.85rem;
-    color: #a89f91;
+.universities-container .uni-card .country-tag {
+  margin-top: -6px;
 }
 
-.uni-card a {
-    align-self: flex-start;
-    color: #c9a86b;
-    text-decoration: none;
-    font-size: 0.85rem;
-    border-bottom: 1px dashed #c9a86b;
-    padding-bottom: 2px;
-    transition: opacity 0.2s ease;
+.universities-container .uni-card a {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.uni-card a:hover {
-    opacity: 0.8;
+.universities-container .uni-card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Пагинация */
+/* ---------- Пагинация ---------- */
+
 .pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 36px;
-    padding-bottom: 20px;
-}
-
-.pagination button {
-    background-color: #181310;
-    border: 1px solid #2a2018;
-    color: #c9a86b;
-    padding: 8px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-}
-
-.pagination button:hover:not(:disabled) {
-    background-color: #241c17;
-    border-color: #c9a86b;
-}
-
-.pagination button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .pagination span {
-    color: #a89f91;
-    font-size: 0.9rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================
-   DARK ACADEMIA THEME — CATALOG PAGE
-   ========================================== */
-
-.catalog-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem;
-    color: #e3dad0;
-    font-family: 'Georgia', 'Times New Roman', serif;
-}
-
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-}
-
-.uni-card {
-    background: #141318;
-    border: 1px solid rgba(197, 168, 128, 0.2);
-    border-radius: 8px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.uni-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(197, 168, 128, 0.5);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-}
-
-/* ------------------------------------------
-   MOBILE ADAPTATION (Catalog Page)
-   ------------------------------------------ */
 @media (max-width: 768px) {
-    .catalog-container {
-        padding: 1.5rem 1rem;
-    }
+  .catalog-container .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-    .catalog-grid {
-        grid-template-columns: 1fr; /* Одна карточка ВУЗа на всю ширину экрана */
-        gap: 1rem;
-    }
+  .catalog-container .controls input[type='text'],
+  .catalog-container .controls select {
+    flex: none;
+    width: 100%;
+  }
 
-    .uni-card {
-        padding: 1.25rem;
-    }
+  .universities-container ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }

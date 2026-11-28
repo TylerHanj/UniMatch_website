@@ -1,91 +1,80 @@
 .header-container {
-    position: sticky;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: #120e0c;
-    border-bottom: 1px solid #2a2018;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    padding: 12px 0;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-h);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* Общие стили для ссылок в шапке */
 .header-nav a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: #c9a86b;
-    font-family: 'Georgia', 'Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
 }
 
-/* Ссылка с логотипом */
+/* Логотип + название */
 .header-nav a:first-child {
-    padding: 4px 0;
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
-.header-nav a:first-child:hover {
-    color: #e6cb96;
-    text-shadow: 0 0 8px rgba(201, 168, 107, 0.3);
-}
-
-/* Логотип */
 .header-nav a:first-child img {
-    height: 36px;
-    width: auto;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  height: 38px;
+  width: auto;
 }
 
-.header-nav a:first-child:hover img {
-    transform: scale(1.03);
+/* Настройки — круглая кнопка */
+.header-nav a:last-child {
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+.header-nav a:last-child:hover {
+  background: var(--brand-tint);
+  border-color: #b9c3ee;
+}
+
+/* Шестерёнка в PNG светло-серая — затемняем под светлую тему */
 .settings-icon {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    filter: brightness(0.9) sepia(0.2); /* Сохраняет наш винтажный вайб */
-    transition: opacity 0.2s ease;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0.35);
 }
 
-.settings-icon:hover {
-    opacity: 0.8;
-}
-
-/* Добавь в конец Header.css */
 @media (max-width: 768px) {
-    .header-container {
-        padding: 0.8rem 1rem;
-    }
+  .header-nav {
+    padding: 0 16px;
+  }
 
-    .header-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-    }
+  .header-nav a:first-child {
+    font-size: 1.15rem;
+  }
 
-    .header-nav a {
-        font-size: 1.1rem;
-    }
-
-    .settings-icon {
-        width: 24px;
-        height: 24px;
-    }
+  .header-nav a:first-child img {
+    height: 34px;
+  }
 }
